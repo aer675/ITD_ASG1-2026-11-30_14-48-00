@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "1064328375924",
+    "firebase_url": "https://dda-wk01-c5026-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "dda-wk01-c5026",
+    "storage_bucket": "dda-wk01-c5026.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1064328375924:android:4af686f33f1b7233d3eb21",
+        "android_client_info": {
+          "package_name": "com.dda.wk01"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAjUyjg7BLmksghz_DirWouFkXFXM4nIJk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
