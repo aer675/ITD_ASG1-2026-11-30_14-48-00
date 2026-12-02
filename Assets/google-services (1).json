@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "579970840499",
+    "firebase_url": "https://itdda-asg1-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "itdda-asg1",
+    "storage_bucket": "itdda-asg1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:579970840499:android:a663ca89ff34f9171c7dc6",
+        "android_client_info": {
+          "package_name": "com.leica.itddaasg1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBVqtbGJBu9TvroAMC9jkqdE7yuA3BZGcA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
