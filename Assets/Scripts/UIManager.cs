@@ -96,4 +96,14 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    // --- Scene Switching (Hook to Collection & Voucher Return buttons) ---
+    public void GoToCollection()
+    {
+        SceneManager.LoadScene(SceneBridge.CollectionSceneName);
+    }
+
+    public void GoToStartMenu()
+    {
+        SceneManager.LoadScene(SceneBridge.LoginSceneName);
+    }
 }
