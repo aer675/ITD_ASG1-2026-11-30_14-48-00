@@ -5,9 +5,6 @@ using Firebase.Auth;
 using Firebase.Database;
 using UnityEngine;
 
-/// <summary>
-/// Simple result object so UI scripts don't need to know about Firebase types.
-/// </summary>
 public class AuthResultInfo
 {
     public bool Success;
@@ -17,9 +14,6 @@ public class AuthResultInfo
     public static AuthResultInfo Fail(string msg) => new AuthResultInfo { Success = false, Message = msg };
 }
 
-/// <summary>
-/// Matches the JSON stored at users/{uid}/profile in Realtime Database.
-/// </summary>
 [Serializable]
 public class UserProfile
 {
@@ -28,6 +22,7 @@ public class UserProfile
     public long createdAt; // Unix time in milliseconds
 }
 
+/// im gonna end it all 
 public class AuthManager : MonoBehaviour
 {
     public static AuthManager Instance { get; private set; }
@@ -56,7 +51,7 @@ public class AuthManager : MonoBehaviour
     {
         try
         {
-            // Checks Google Play services etc. and fixes them if possible.
+            
             DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
 
             if (status == DependencyStatus.Available)
@@ -77,10 +72,8 @@ public class AuthManager : MonoBehaviour
         }
     }
 
-    // ---------------------------------------------------------------
     // REGISTER
-    // ---------------------------------------------------------------
-    public async Task<AuthResultInfo> RegisterAsync(string username, string email, string password)
+    public async Task<AuthResultInfo> RegisterAsync(string email, string password)
     {
         if (!IsReady)
             return AuthResultInfo.Fail("Still connecting to the server. Please try again in a moment.");
@@ -100,6 +93,9 @@ public class AuthManager : MonoBehaviour
         // Step 2: save the player's profile in Realtime Database under their UID.
         try
         {
+            // Wireframe has no username field, so use the part of the email before the "@".
+            string username = email.Split('@')[0];
+
             var profile = new UserProfile
             {
                 username = username,
@@ -117,7 +113,7 @@ public class AuthManager : MonoBehaviour
             return AuthResultInfo.Ok("Account created! We couldn't save your profile yet, but you can still play.");
         }
 
-        return AuthResultInfo.Ok("Account created! Welcome, " + username + ".");
+        return AuthResultInfo.Ok("Account created! Welcome!");
     }
 
     // ---------------------------------------------------------------
