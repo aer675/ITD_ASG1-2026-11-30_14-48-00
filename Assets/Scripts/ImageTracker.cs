@@ -13,7 +13,7 @@ private Dictionary<string, GameObject> spawnedPrefabs = new Dictionary<string, G
 
 void Awake()
 {
-    if (trackedImageManager ==s null)
+    if (trackedImageManager == null)
     {
         trackedImageManager = GetComponent<ARTrackedImageManager>();
     }
