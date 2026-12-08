@@ -25,5 +25,5 @@ MonoBehaviour:
       m_GuidHigh: 5637604242752125642
     m_Size: {x: 0.1, y: 0.1}
     m_SpecifySize: 1
-    m_Name: CoffeeImage
-    m_Texture: {fileID: 0}
+    m_Name: YakunStation
+    m_Texture: {fileID: 2800000, guid: 86b58a356ef2ee74caba798130cb3c4e, type: 3}
