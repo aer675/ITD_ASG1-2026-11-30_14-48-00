@@ -959,8 +959,9 @@ GameObject:
   - component: {fileID: 579861330}
   - component: {fileID: 579861332}
   - component: {fileID: 579861331}
+  - component: {fileID: 579861333}
   m_Layer: 5
-  m_Name: login/signup
+  m_Name: register
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1031,6 +1032,29 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579861329}
   m_CullTransparentMesh: 1
+--- !u!114 &579861333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579861329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb93985ebe84d04eb8d82ace8b771bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegisterUI
+  emailInput: {fileID: 0}
+  passwordInput: {fileID: 0}
+  registerButton: {fileID: 0}
+  feedbackText: {fileID: 0}
+  goToSignInButton: {fileID: 0}
+  registerPanel: {fileID: 0}
+  signInPanel: {fileID: 0}
+  nextSceneName: ARScan
+  errorColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
+  successColor: {r: 0.15, g: 0.6, b: 0.25, a: 1}
+  infoColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
 --- !u!1 &628563950
 GameObject:
   m_ObjectHideFlags: 0
@@ -1668,7 +1692,7 @@ RectTransform:
   m_GameObject: {fileID: 913622472}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.97, y: 0.8, z: 1}
+  m_LocalScale: {x: 1.17, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1441214260}
@@ -2852,7 +2876,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1469692217
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4335,7 +4359,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2142171478
 RectTransform:
   m_ObjectHideFlags: 0
