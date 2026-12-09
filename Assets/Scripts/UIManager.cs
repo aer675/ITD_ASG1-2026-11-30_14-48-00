@@ -1,6 +1,15 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using TMPro;
+
+[Serializable]
+public class DrinkSprite
+{
+    public string drinkId;   // must match RecipeManager ids: kopi_o, kopi_c, kopi
+    public Sprite sprite;
+}
 
 public class UIManager : MonoBehaviour
 {
@@ -17,6 +26,15 @@ public class UIManager : MonoBehaviour
     public TMP_Text cupContentsText;        // Inside BrewingHUD (CupContentText)
     public TMP_Text successMessageText;     // Inside SuccessPanel (SuccessResult)
     public TMP_Text collectionProgressText; // Text (TMP) inside ScannerHUD -> Collection button
+
+    [Header("Optional Visuals (null-safe)")]
+    [Tooltip("Image (Type = Filled, Horizontal) at the top of BrewingHUD, matches the wireframe bar.")]
+    public Image cupFillBar;
+    [Tooltip("Total ingredient count at which the bar is full.")]
+    public int cupFullAtTotal = 5;
+    [Tooltip("Image inside SuccessPanel that shows the drink you brewed.")]
+    public Image successDrinkImage;
+    public DrinkSprite[] drinkSprites;
 
     void Start()
     {
@@ -36,6 +54,12 @@ public class UIManager : MonoBehaviour
     public void ShowScannerHUD()   { HideAllPanels(); if (scannerHUD)   scannerHUD.SetActive(true); }
     public void ShowBrewingHUD()   { HideAllPanels(); if (brewingHUD)   brewingHUD.SetActive(true); }
     public void ShowVoucherPanel() { HideAllPanels(); if (voucherPanel) voucherPanel.SetActive(true); }
+
+    // Hook to RecipePanel -> OK! button
+    public void OnRecipeOk()
+    {
+        ShowBrewingHUD();
+    }
 
     public bool IsScannerActive()
     {
@@ -67,9 +91,14 @@ public class UIManager : MonoBehaviour
         {
             cupContentsText.text = $"Kopi: {kopi}  |  Sugar: {sugar}  |  Milk: {milk}";
         }
+
+        if (cupFillBar != null)
+        {
+            cupFillBar.fillAmount = Mathf.Clamp01((kopi + sugar + milk) / (float)Mathf.Max(1, cupFullAtTotal));
+        }
     }
 
-    public void ShowSuccessPanel(string drinkName, int totalCollected, int totalRecipes)
+    public void ShowSuccessPanel(string drinkName, int totalCollected, int totalRecipes, string drinkId = null)
     {
         HideAllPanels();
         if (successPanel) successPanel.SetActive(true);
@@ -77,6 +106,18 @@ public class UIManager : MonoBehaviour
         if (successMessageText != null)
         {
             successMessageText.text = $"Added {drinkName} to your collection!\n({totalCollected}/{totalRecipes} Collected)";
+        }
+
+        if (successDrinkImage != null && drinkSprites != null && !string.IsNullOrEmpty(drinkId))
+        {
+            foreach (DrinkSprite ds in drinkSprites)
+            {
+                if (ds != null && ds.drinkId == drinkId && ds.sprite != null)
+                {
+                    successDrinkImage.sprite = ds.sprite;
+                    break;
+                }
+            }
         }
 
         UpdateCollectionProgress(totalCollected, totalRecipes);
@@ -102,8 +143,10 @@ public class UIManager : MonoBehaviour
         SceneManager.LoadScene(SceneBridge.CollectionSceneName);
     }
 
+    // Hook to VoucherPanel -> OK. Ends the experience and clears the local session so the next login starts clean.
     public void GoToStartMenu()
     {
+        SceneBridge.ResetSession();
         SceneManager.LoadScene(SceneBridge.LoginSceneName);
     }
 }
