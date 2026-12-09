@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
@@ -16,9 +17,16 @@ public class ImageTracker : MonoBehaviour
     [Tooltip("Locks the spawned station upright (X=0, Z=0) even if the tracked image is tilted or on a wall.")]
     public bool lockUpright = true;
 
+    [Header("Juice")]
+    [Tooltip("Station bounces in when the receipt is first detected.")]
+    public bool popInOnAppear = true;
+    public float popInDuration = 0.35f;
+
     private Dictionary<string, GameObject> spawnedPrefabs = new Dictionary<string, GameObject>();
+    private Dictionary<GameObject, Vector3> baseScales = new Dictionary<GameObject, Vector3>();
     private GameObject firstSpawnedPrefab;
     private bool loggedFallbackWarning = false;
+    private BrewingManager brewingManager;
 
     void Awake()
     {
@@ -33,6 +41,7 @@ public class ImageTracker : MonoBehaviour
 
             GameObject instance = Instantiate(prefab, Vector3.zero, Quaternion.identity);
             instance.name = prefab.name;
+            baseScales[instance] = instance.transform.localScale;
             instance.SetActive(false);
 
             spawnedPrefabs[prefab.name] = instance;
@@ -42,6 +51,11 @@ public class ImageTracker : MonoBehaviour
                 firstSpawnedPrefab = instance;
             }
         }
+    }
+
+    void Start()
+    {
+        brewingManager = FindFirstObjectByType<BrewingManager>();
     }
 
     void OnEnable()
@@ -105,11 +119,34 @@ public class ImageTracker : MonoBehaviour
             if (!spawnedObj.activeSelf)
             {
                 spawnedObj.SetActive(true);
+                AudioManager.PlaySfx(SfxType.StationAppear);
+                if (popInOnAppear) StartCoroutine(PopIn(spawnedObj));
             }
 
-            FindFirstObjectByType<BrewingManager>()?.OnReceiptScanned();
+            // BrewingManager enforces the scan cooldown and only reacts while the scanner HUD is showing.
+            if (brewingManager == null) brewingManager = FindFirstObjectByType<BrewingManager>();
+            if (brewingManager != null) brewingManager.OnReceiptScanned();
         }
         // Intentionally leave spawnedObj active during Limited tracking so taps do not flicker out
+    }
+
+    // Overshoot ("ease out back") scale-in so the station feels like it pops onto the table.
+    private IEnumerator PopIn(GameObject obj)
+    {
+        Transform t = obj.transform;
+        Vector3 target = baseScales.TryGetValue(obj, out Vector3 s) ? s : t.localScale;
+
+        float elapsed = 0f;
+        while (elapsed < popInDuration)
+        {
+            elapsed += Time.deltaTime;
+            float k = Mathf.Clamp01(elapsed / popInDuration);
+            float x = k - 1f;
+            float ease = 1f + 2.70158f * x * x * x + 1.70158f * x * x;
+            t.localScale = target * ease;
+            yield return null;
+        }
+        t.localScale = target;
     }
 
     private GameObject ResolvePrefab(ARTrackedImage trackedImage)
