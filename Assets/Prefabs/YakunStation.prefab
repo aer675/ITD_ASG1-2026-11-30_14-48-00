@@ -312,6 +312,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IngredientTapHandler
   ingredientType: 1
+  visualRoot: {fileID: 919662833333894445}
+  flyDuration: 0.45
+  arcFactor: 0.5
+  tapPunch: 0.15
 --- !u!1 &908669247730649236
 GameObject:
   m_ObjectHideFlags: 0
@@ -818,6 +822,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2650105567444197601}
   - component: {fileID: 1401372232615772886}
+  - component: {fileID: 7638396127009763690}
   m_Layer: 0
   m_Name: Cup empty
   m_TagString: Untagged
@@ -864,6 +869,30 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4.9329777, y: 3.289709, z: 4.548279}
   m_Center: {x: 0.072836876, y: 0.9151552, z: -0.02456665}
+--- !u!114 &7638396127009763690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3426324890485766747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe76320b7d4b0864c8a8b7fbbdf77bf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CupVisual
+  liquid: {fileID: 0}
+  liquidRenderer: {fileID: 0}
+  liquidEmptyLocalY: 0
+  liquidFullLocalY: 0.05
+  fullAtTotal: 5
+  riseSpeed: 3
+  blackCoffeeColor: {r: 0.15, g: 0.08, b: 0.04, a: 1}
+  milkyCoffeeColor: {r: 0.62, g: 0.45, b: 0.3, a: 1}
+  milkForFullColor: 2
+  ingredientTarget: {fileID: 0}
+  splashParticles: {fileID: 0}
+  steamParticles: {fileID: 0}
 --- !u!1 &4649358319642450566
 GameObject:
   m_ObjectHideFlags: 0
@@ -1323,6 +1352,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IngredientTapHandler
   ingredientType: 2
+  visualRoot: {fileID: 5575826261542810540}
+  flyDuration: 0.45
+  arcFactor: 0.5
+  tapPunch: 0.15
 --- !u!1 &6646809877307121951
 GameObject:
   m_ObjectHideFlags: 0
@@ -1510,6 +1543,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IngredientTapHandler
   ingredientType: 0
+  visualRoot: {fileID: 6302197177959758757}
+  flyDuration: 0.45
+  arcFactor: 0.5
+  tapPunch: 0.15
 --- !u!1 &7331784744548767245
 GameObject:
   m_ObjectHideFlags: 0

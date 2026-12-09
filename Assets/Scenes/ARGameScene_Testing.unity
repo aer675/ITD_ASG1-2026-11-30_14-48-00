@@ -119,6 +119,65 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &13860905
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 13860906}
+  - component: {fileID: 13860907}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &13860906
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13860905}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1.90009, y: -0, z: -1.74179}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &13860907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 13860905}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fbd6e25ff8cb4f48afa9877d912c52f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioManager
+  sfxSource: {fileID: 0}
+  musicSource: {fileID: 0}
+  clickClip: {fileID: 8300000, guid: fd31153d0feacb24aa6841e85d2be9e0, type: 3}
+  ingredientTapClip: {fileID: 8300000, guid: a437d6cbc725b5044a15a3b4202af94b, type: 3}
+  pourClip: {fileID: 8300000, guid: aa3c0433c1b878a4db6a686f883200da, type: 3}
+  clearClip: {fileID: 8300000, guid: 3b0f79b712b396a4e963e18e0370f2da, type: 3}
+  successClip: {fileID: 8300000, guid: 9ff9340e613eddf4ba9939360a01095b, type: 3}
+  failClip: {fileID: 8300000, guid: 4791526d47998654c8a180876c4886a0, type: 3}
+  voucherClip: {fileID: 8300000, guid: 780a2f2310c670d42bdbd68ec9bbd9a8, type: 3}
+  stationAppearClip: {fileID: 8300000, guid: 66580d554ba85174b81abe6e9786ddc6, type: 3}
+  errorClip: {fileID: 8300000, guid: a9489c65d690bc441ba75cce7cbb413e, type: 3}
+  backgroundMusic: {fileID: 0}
+  musicVolume: 0.25
+  sfxVolume: 1
+  enableHaptics: 1
 --- !u!1 &39076633
 GameObject:
   m_ObjectHideFlags: 0
@@ -276,7 +335,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 66186308}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -418,7 +477,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -203.4}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &139748473
@@ -476,7 +535,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 256
+  m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
@@ -2845,7 +2904,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 650658201}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -4882,6 +4941,8 @@ MonoBehaviour:
   recipeManager: {fileID: 922464746}
   uiManager: {fileID: 922464745}
   drinksRequiredForVoucher: 3
+  maxPerIngredient: 3
+  scanCooldownSeconds: 2
   currentTarget:
     drinkId: 
     displayName: 
@@ -4914,6 +4975,10 @@ MonoBehaviour:
   cupContentsText: {fileID: 139748473}
   successMessageText: {fileID: 1492859391}
   collectionProgressText: {fileID: 2068656321}
+  cupFillBar: {fileID: 0}
+  cupFullAtTotal: 5
+  successDrinkImage: {fileID: 0}
+  drinkSprites: []
 --- !u!114 &922464746
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5148,6 +5213,10 @@ MonoBehaviour:
   trackedImageManager: {fileID: 998664184}
   placeablePrefabs:
   - {fileID: 1836641971216391384, guid: 8023204bb4f91224d94d5c5a0fc3e67a, type: 3}
+  fallbackToFirstPrefab: 1
+  lockUpright: 1
+  popInOnAppear: 1
+  popInDuration: 0.35
 --- !u!114 &998664184
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6518,7 +6587,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 82.1, y: -138.2}
+  m_AnchoredPosition: {x: 82.1, y: -289.2}
   m_SizeDelta: {x: 163.1186, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1103129701
@@ -7412,7 +7481,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 922464745}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: ShowScannerHUD
+        m_MethodName: GoToStartMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7722,7 +7791,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -83.2, y: -138}
+  m_AnchoredPosition: {x: -83.2, y: -289}
   m_SizeDelta: {x: 163.1186, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1338446419
@@ -9158,7 +9227,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1608577958
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9953,7 +10022,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 922464745}
         m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
-        m_MethodName: ShowBrewingHUD
+        m_MethodName: OnRecipeOk
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -12099,3 +12168,4 @@ SceneRoots:
   - {fileID: 258212482}
   - {fileID: 922464743}
   - {fileID: 1323550134}
+  - {fileID: 13860906}
