@@ -35,7 +35,7 @@ public class AuthManager : MonoBehaviour
 
     private async void Awake()
     {
-        // Singleton: if another AuthManager already exists, destroy this one.
+       
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -78,7 +78,7 @@ public class AuthManager : MonoBehaviour
         if (!IsReady)
             return AuthResultInfo.Fail("Still connecting to the server. Please try again in a moment.");
 
-        // Step 1: create the account in Firebase Authentication.
+        
         FirebaseUser user;
         try
         {
@@ -90,10 +90,10 @@ public class AuthManager : MonoBehaviour
             return AuthResultInfo.Fail(GetAuthErrorMessage(e));
         }
 
-        // Step 2: save the player's profile in Realtime Database under their UID.
+        
         try
         {
-            // Wireframe has no username field, so use the part of the email before the "@".
+            
             string username = email.Split('@')[0];
 
             var profile = new UserProfile
@@ -117,7 +117,7 @@ public class AuthManager : MonoBehaviour
     }
 
     // ---------------------------------------------------------------
-    // FRIENDLY ERROR MESSAGES (reuse this for login later)
+    // FRIENDLY ERROR MESSAGES (reuse this for login later pls remeber)
     // ---------------------------------------------------------------
     public static string GetAuthErrorMessage(Exception e)
     {

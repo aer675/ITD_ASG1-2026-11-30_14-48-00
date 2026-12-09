@@ -4,7 +4,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// register panel blalalal, make sure you call the authmanager
+/// <summary>
+/// Register panel: email + password, matching the wireframe.
+/// Validates input, calls AuthManager, shows feedback, then moves on.
+/// </summary>
 public class RegisterUI : MonoBehaviour
 {
     [Header("Inputs")]
@@ -31,13 +34,38 @@ public class RegisterUI : MonoBehaviour
 
     private bool isBusy;
 
+    // Reports any empty Inspector slot by name. Click the console message
+    // and Unity highlights the object that has the problem.
+    private bool ValidateReferences()
+    {
+        bool ok = true;
+        ok &= CheckSlot(emailInput, "Email Input");
+        ok &= CheckSlot(passwordInput, "Password Input");
+        ok &= CheckSlot(registerButton, "Register Button");
+        ok &= CheckSlot(feedbackText, "Feedback Text");
+        ok &= CheckSlot(goToSignInButton, "Go To Sign In Button");
+        ok &= CheckSlot(registerPanel, "Register Panel");
+        ok &= CheckSlot(signInPanel, "Sign In Panel");
+        return ok;
+    }
+
+    private bool CheckSlot(UnityEngine.Object slot, string slotName)
+    {
+        if (slot != null) return true;
+        Debug.LogError("[RegisterUI] The '" + slotName + "' slot is empty. Drag the object into it in the Inspector.", this);
+        return false;
+    }
+
     private void Start()
     {
+        if (!ValidateReferences()) return;
+
         passwordInput.contentType = TMP_InputField.ContentType.Password;
         passwordInput.ForceLabelUpdate();
 
         registerButton.onClick.AddListener(OnRegisterClicked);
         goToSignInButton.onClick.AddListener(OnGoToSignIn);
+        Debug.Log("[RegisterUI] Ready, button listeners attached.");
     }
 
     private void OnEnable()
@@ -55,6 +83,7 @@ public class RegisterUI : MonoBehaviour
 
     private async void OnRegisterClicked()
     {
+        Debug.Log("[RegisterUI] Register button clicked.");
         if (isBusy) return;
 
         string email = emailInput.text.Trim();
@@ -88,7 +117,12 @@ public class RegisterUI : MonoBehaviour
         if (result.Success)
         {
             await Task.Delay(1500);
-            SceneManager.LoadScene(nextSceneName);
+
+            // Leave nextSceneName empty while the AR scene isn't ready yet.
+            if (!string.IsNullOrEmpty(nextSceneName))
+                SceneManager.LoadScene(nextSceneName);
+            else
+                SetBusy(false);
         }
         else
         {
@@ -104,6 +138,7 @@ public class RegisterUI : MonoBehaviour
 
     private void ShowMessage(string message, Color color)
     {
+        if (!string.IsNullOrEmpty(message)) Debug.Log("[RegisterUI] Message: " + message);
         feedbackText.text = message;
         feedbackText.color = color;
     }
