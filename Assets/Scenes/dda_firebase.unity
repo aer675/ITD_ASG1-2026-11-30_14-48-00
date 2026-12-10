@@ -1591,7 +1591,7 @@ MonoBehaviour:
   goToSignInButton: {fileID: 407797857}
   registerPanel: {fileID: 579861329}
   signInPanel: {fileID: 451884774}
-  nextSceneName: 
+  nextSceneName: ARGameScene_Testing
   errorColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   successColor: {r: 0.15, g: 0.6, b: 0.25, a: 1}
   infoColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -1760,6 +1760,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dea64ce5719b672439d6d5ec640243e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AuthManager
+  databaseUrl: https://itdda-asg1-default-rtdb.europe-west1.firebasedatabase.app
+  dbTimeoutMs: 8000
 --- !u!1 &652441692
 GameObject:
   m_ObjectHideFlags: 0
