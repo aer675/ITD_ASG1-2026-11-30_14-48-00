@@ -12,6 +12,12 @@ public class IngredientTapHandler : MonoBehaviour
     public float flyDuration = 0.45f;
     [Tooltip("Arc height as a fraction of the distance to the cup.")]
     public float arcFactor = 0.5f;
+    [Tooltip("Hard cap on how high the flying copy arcs, in metres.")]
+    public float maxArcHeight = 0.12f;
+    [Tooltip("Size of the flying copy relative to the real ingredient.")]
+    public float flyingScale = 0.6f;
+    [Tooltip("Untick to switch the flying copy off completely (for isolating bugs).")]
+    public bool enableFlyingCopy = true;
     [Tooltip("How much the ingredient bounces when tapped (0.15 = 15%).")]
     public float tapPunch = 0.15f;
 
@@ -93,6 +99,8 @@ public class IngredientTapHandler : MonoBehaviour
     // Clones the ingredient model and arcs it into the cup. This is the "AR objects interact" moment.
     private void LaunchFlyingCopy()
     {
+        if (!enableFlyingCopy) return;
+
         CupVisual cup = CupVisual.Instance;
         if (cup == null) return;
 
@@ -100,13 +108,13 @@ public class IngredientTapHandler : MonoBehaviour
 
         GameObject clone = Instantiate(visualRoot.gameObject, visualRoot.position, visualRoot.rotation);
         clone.name = visualRoot.name + "_Flying";
-        clone.transform.localScale = visualRoot.lossyScale * 0.6f;
+        clone.transform.localScale = visualRoot.lossyScale * flyingScale;
 
         // Strip anything interactive so the copy is purely visual.
         foreach (Collider c in clone.GetComponentsInChildren<Collider>(true)) Destroy(c);
         foreach (MonoBehaviour mb in clone.GetComponentsInChildren<MonoBehaviour>(true)) Destroy(mb);
 
-        FlyToTarget.Launch(clone, target, flyDuration, arcFactor, () =>
+        FlyToTarget.Launch(clone, target, flyDuration, arcFactor, maxArcHeight, () =>
         {
             AudioManager.PlaySfx(SfxType.Pour);
             if (CupVisual.Instance != null) CupVisual.Instance.PlayReceive();
