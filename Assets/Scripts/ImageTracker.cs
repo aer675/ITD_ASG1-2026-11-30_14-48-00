@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,7 +12,7 @@ public class ImageTracker : MonoBehaviour
     public GameObject[] placeablePrefabs;
 
     [Header("Safeguards")]
-    [Tooltip("Spawns Element 0 if XR Simulator reports a GUID instead of the Reference Image name.")]
+    [Tooltip("Spawns Element 0 if an image name does not match any prefab name.")]
     public bool fallbackToFirstPrefab = true;
 
     [Tooltip("Locks the spawned station upright (X=0, Z=0) even if the tracked image is tilted or on a wall.")]
@@ -22,9 +23,11 @@ public class ImageTracker : MonoBehaviour
     public bool popInOnAppear = true;
     public float popInDuration = 0.35f;
 
-    private Dictionary<string, GameObject> spawnedPrefabs = new Dictionary<string, GameObject>();
+    private Dictionary<string, GameObject> spawnedPrefabs = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
     private Dictionary<GameObject, Vector3> baseScales = new Dictionary<GameObject, Vector3>();
     private GameObject firstSpawnedPrefab;
+    private GameObject activeStation;
+    private string activeImageName;
     private bool loggedFallbackWarning = false;
     private BrewingManager brewingManager;
 
@@ -96,38 +99,79 @@ public class ImageTracker : MonoBehaviour
             if (obj != null)
             {
                 obj.SetActive(false);
+                if (activeStation == obj)
+                {
+                    activeStation = null;
+                    activeImageName = null;
+                }
             }
         }
     }
 
     private void UpdateTrackedObject(ARTrackedImage trackedImage)
     {
+        if (trackedImage.trackingState != TrackingState.Tracking) return;
+
         GameObject spawnedObj = ResolvePrefab(trackedImage);
         if (spawnedObj == null) return;
 
-        if (trackedImage.trackingState == TrackingState.Tracking)
+        string imageName = trackedImage.referenceImage.name ?? string.Empty;
+
+        if (brewingManager == null) brewingManager = FindFirstObjectByType<BrewingManager>();
+        bool inScanner = brewingManager == null || brewingManager.uiManager == null || brewingManager.uiManager.IsScannerActive();
+
+        // While brewing or viewing result panels for one image, ignore other images
+        if (!inScanner && !string.IsNullOrEmpty(activeImageName) &&
+            !string.Equals(imageName, activeImageName, StringComparison.OrdinalIgnoreCase))
         {
-            Quaternion targetRotation = lockUpright
-                ? Quaternion.Euler(0f, trackedImage.transform.eulerAngles.y, 0f)
-                : trackedImage.transform.rotation;
+            return;
+        }
 
-            spawnedObj.transform.SetPositionAndRotation(
-                trackedImage.transform.position,
-                targetRotation
-            );
+        bool startedNewRound = false;
+        if (inScanner && brewingManager != null)
+        {
+            brewingManager.OnReceiptScanned(imageName);
+            startedNewRound = brewingManager.uiManager != null && !brewingManager.uiManager.IsScannerActive();
+        }
 
-            if (!spawnedObj.activeSelf)
+        bool switchedImage = !string.Equals(imageName, activeImageName, StringComparison.OrdinalIgnoreCase);
+
+        if (startedNewRound || activeStation == null)
+        {
+            if (activeStation != null && activeStation != spawnedObj)
             {
-                spawnedObj.SetActive(true);
-                AudioManager.PlaySfx(SfxType.StationAppear);
-                if (popInOnAppear) StartCoroutine(PopIn(spawnedObj));
+                activeStation.SetActive(false);
             }
 
-            // BrewingManager enforces the scan cooldown and only reacts while the scanner HUD is showing.
-            if (brewingManager == null) brewingManager = FindFirstObjectByType<BrewingManager>();
-            if (brewingManager != null) brewingManager.OnReceiptScanned();
+            activeStation = spawnedObj;
+            activeImageName = imageName;
         }
-        // Intentionally leave spawnedObj active during Limited tracking so taps do not flicker out
+        else if (switchedImage)
+        {
+            // Stay locked on the current station during cooldown or when looking at an already-collected image
+            return;
+        }
+
+        Quaternion targetRotation = lockUpright
+            ? Quaternion.Euler(0f, trackedImage.transform.eulerAngles.y, 0f)
+            : trackedImage.transform.rotation;
+
+        spawnedObj.transform.SetPositionAndRotation(
+            trackedImage.transform.position,
+            targetRotation
+        );
+
+        bool wasInactive = !spawnedObj.activeSelf;
+        if (wasInactive)
+        {
+            spawnedObj.SetActive(true);
+        }
+
+        if (wasInactive || (startedNewRound && switchedImage))
+        {
+            AudioManager.PlaySfx(SfxType.StationAppear);
+            if (popInOnAppear) StartCoroutine(PopIn(spawnedObj));
+        }
     }
 
     // Overshoot ("ease out back") scale-in so the station feels like it pops onto the table.

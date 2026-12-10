@@ -18,22 +18,12 @@ MonoBehaviour:
     m_Storage: []
   m_Images:
   - m_SerializedGuid:
-      m_GuidLow: 5457015017512427126
-      m_GuidHigh: 4178265028435878325
-    m_SerializedTextureGuid:
-      m_GuidLow: 17182480466246470197
-      m_GuidHigh: 5637604242752125642
-    m_Size: {x: 0.1, y: 0.1}
-    m_SpecifySize: 1
-    m_Name: YakunStation
-    m_Texture: {fileID: 2800000, guid: 86b58a356ef2ee74caba798130cb3c4e, type: 3}
-  - m_SerializedGuid:
       m_GuidLow: 4687293948759791841
       m_GuidHigh: 13374274224968346249
     m_SerializedTextureGuid:
       m_GuidLow: 11125145595227438764
       m_GuidHigh: 6167245943230092169
-    m_Size: {x: 0.1, y: 0.056250002}
+    m_Size: {x: 0.5, y: 0.28125}
     m_SpecifySize: 1
     m_Name: kopi
     m_Texture: {fileID: 2800000, guid: ae087eac74f99a6489d3b28882759655, type: 3}
@@ -41,19 +31,19 @@ MonoBehaviour:
       m_GuidLow: 5710607016270217013
       m_GuidHigh: 16782552891618129806
     m_SerializedTextureGuid:
-      m_GuidLow: 685871303632417887
-      m_GuidHigh: 8006837576826178907
-    m_Size: {x: 0.1, y: 0.056250002}
+      m_GuidLow: 6184630219470183858
+      m_GuidHigh: 2464716879164436698
+    m_Size: {x: 0.5, y: 0.28125}
     m_SpecifySize: 1
     m_Name: kopi_c
-    m_Texture: {fileID: 2800000, guid: 16a4f45fb45109845b4df9a45a001e6f, type: 3}
+    m_Texture: {fileID: 2800000, guid: c2aa9db2386a55d4da708166f16e3422, type: 3}
   - m_SerializedGuid:
       m_GuidLow: 4941297134741286023
       m_GuidHigh: 7935186894755154835
     m_SerializedTextureGuid:
-      m_GuidLow: 10273952924820529968
-      m_GuidHigh: 7195984936877392281
-    m_Size: {x: 0.1, y: 0.056250002}
+      m_GuidLow: 8103308520061096247
+      m_GuidHigh: 14878796624655192761
+    m_Size: {x: 0.5, y: 0.28125}
     m_SpecifySize: 1
     m_Name: kopi_o
-    m_Texture: {fileID: 2800000, guid: 5b03633069c08e949981a3932c46dd63, type: 3}
+    m_Texture: {fileID: 2800000, guid: 73a35137bc2a7074b992dae9b21a7cce, type: 3}

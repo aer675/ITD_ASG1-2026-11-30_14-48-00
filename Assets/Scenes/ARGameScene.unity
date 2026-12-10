@@ -4956,9 +4956,9 @@ MonoBehaviour:
   scanCooldownSeconds: 2
   imageRecipes:
   - imageName: kopi
-    drinkId: 
+    drinkId: kopi
   - imageName: kopi_c
-    drinkId: 
+    drinkId: kopi_c
   - imageName: kopi_o
     drinkId: 
   currentTarget:
@@ -5494,7 +5494,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'You have added 1 Kopi to your collection!
+  m_text: 'You have unlocked a new voucher!
 
 '
   m_isRightToLeft: 0
@@ -11521,7 +11521,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '(1/9 Collected) '
+  m_text: '(3/3 Collected) '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 25e8256bf0ef02949ac1057ce04ea1ef, type: 2}
   m_sharedMaterial: {fileID: -1704841901668520345, guid: 25e8256bf0ef02949ac1057ce04ea1ef, type: 2}
