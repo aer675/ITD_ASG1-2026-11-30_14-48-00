@@ -5,6 +5,9 @@ using Firebase.Auth;
 using Firebase.Database;
 using UnityEngine;
 
+/// <summary>
+/// Simple result object so UI scripts don't need to know about Firebase types.
+/// </summary>
 public class AuthResultInfo
 {
     public bool Success;
@@ -14,6 +17,9 @@ public class AuthResultInfo
     public static AuthResultInfo Fail(string msg) => new AuthResultInfo { Success = false, Message = msg };
 }
 
+/// <summary>
+/// Matches the JSON stored at users/{uid}/profile in Realtime Database.
+/// </summary>
 [Serializable]
 public class UserProfile
 {
@@ -22,10 +28,18 @@ public class UserProfile
     public long createdAt; // Unix time in milliseconds
 }
 
-/// im gonna end it all 
+/// <summary>
+/// so this script handles all the Firebase stuff, and the UI scripts just call it and get back a simple result object
+/// had to ask help for connecting to Firebase, but now it works. 
+/// </summary>
 public class AuthManager : MonoBehaviour
 {
     public static AuthManager Instance { get; private set; }
+
+    [Header("Firebase")]
+    [Tooltip("Copy this from the top of Realtime Database > Data in the Firebase console")]
+    [SerializeField] private string databaseUrl = "https://itdda-asg1-default-rtdb.europe-west1.firebasedatabase.app";
+    [SerializeField] private int dbTimeoutMs = 8000;
 
     public bool IsReady { get; private set; }
     public FirebaseUser CurrentUser => auth != null ? auth.CurrentUser : null;
@@ -35,7 +49,7 @@ public class AuthManager : MonoBehaviour
 
     private async void Awake()
     {
-       
+        // Singleton: if another AuthManager already exists, destroy this one.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -51,13 +65,13 @@ public class AuthManager : MonoBehaviour
     {
         try
         {
-            
+            // Checks Google Play services etc. and fixes them if possible.
             DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
 
             if (status == DependencyStatus.Available)
             {
                 auth = FirebaseAuth.DefaultInstance;
-                dbRoot = FirebaseDatabase.DefaultInstance.RootReference;
+                dbRoot = FirebaseDatabase.GetInstance(databaseUrl).RootReference;
                 IsReady = true;
                 Debug.Log("[Auth] Firebase ready.");
             }
@@ -72,13 +86,15 @@ public class AuthManager : MonoBehaviour
         }
     }
 
+    // ---------------------------------------------------------------
     // REGISTER
+    // ---------------------------------------------------------------
     public async Task<AuthResultInfo> RegisterAsync(string email, string password)
     {
         if (!IsReady)
             return AuthResultInfo.Fail("Still connecting to the server. Please try again in a moment.");
 
-        
+        // Step 1: create the account in Firebase Authentication.
         FirebaseUser user;
         try
         {
@@ -90,10 +106,10 @@ public class AuthManager : MonoBehaviour
             return AuthResultInfo.Fail(GetAuthErrorMessage(e));
         }
 
-        
+        // Step 2: save the player's profile in Realtime Database under their UID.
         try
         {
-            
+            // Wireframe has no username field, so use the part of the email before the "@".
             string username = email.Split('@')[0];
 
             var profile = new UserProfile
@@ -103,12 +119,22 @@ public class AuthManager : MonoBehaviour
                 createdAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
             };
 
-            await dbRoot.Child("users").Child(user.UserId).Child("profile")
-                        .SetRawJsonValueAsync(JsonUtility.ToJson(profile));
+            Task writeTask = dbRoot.Child("users").Child(user.UserId).Child("profile")
+                                   .SetRawJsonValueAsync(JsonUtility.ToJson(profile));
+
+            // Don't let a bad connection or wrong URL leave the UI stuck forever.
+            Task finished = await Task.WhenAny(writeTask, Task.Delay(dbTimeoutMs));
+            if (finished != writeTask)
+            {
+                Debug.LogError("[Auth] Profile save timed out. Check databaseUrl and rules.");
+                return AuthResultInfo.Ok("Account created! We couldn't reach the database yet, but you can still play.");
+            }
+
+            await writeTask; // rethrows any error 
         }
         catch (Exception e)
         {
-            // The account exists, but the profile write failed (e.g. network dropped).
+            // account exists, but the profile write failed (e.g. network dropped) i think this gets one of the additional tasks
             Debug.LogError("[Auth] Profile save failed: " + e);
             return AuthResultInfo.Ok("Account created! We couldn't save your profile yet, but you can still play.");
         }
@@ -117,11 +143,11 @@ public class AuthManager : MonoBehaviour
     }
 
     // ---------------------------------------------------------------
-    // FRIENDLY ERROR MESSAGES (reuse this for login later pls remeber)
+    // FRIENDLY ERROR MESSAGES (reuse this for login later leiwin remeber)
     // ---------------------------------------------------------------
     public static string GetAuthErrorMessage(Exception e)
     {
-        // Firebase wraps errors; GetBaseException digs out the real one.
+        
         FirebaseException fbEx = e as FirebaseException ?? e.GetBaseException() as FirebaseException;
 
         if (fbEx == null)
