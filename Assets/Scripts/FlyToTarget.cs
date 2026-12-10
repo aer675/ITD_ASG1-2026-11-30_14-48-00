@@ -6,7 +6,6 @@ using UnityEngine;
 /// fires a callback on arrival, then destroys itself. Self-contained, so it still cleans
 /// up even if the AR station is hidden mid-flight.
 /// </summary>
-
 public class FlyToTarget : MonoBehaviour
 {
     private Vector3 startPos;

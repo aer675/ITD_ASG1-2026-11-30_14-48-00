@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class IngredientTapHandler : MonoBehaviour
 {
-    public enum IngredientType { Kopi, Sugar, CondensedMilk }
+    // Clear = put this on the CUP (with a collider) so tapping the cup empties it.
+    public enum IngredientType { Kopi, Sugar, CondensedMilk, Clear }
     public IngredientType ingredientType;
 
     [Header("Juice")]
@@ -50,6 +51,10 @@ public class IngredientTapHandler : MonoBehaviour
         bool added = false;
         switch (ingredientType)
         {
+            case IngredientType.Clear:
+                manager.ClearCup();
+                if (CupVisual.Instance != null) CupVisual.Instance.PlayReceive();
+                return;
             case IngredientType.Kopi:
                 added = manager.AddKopi();
                 break;
