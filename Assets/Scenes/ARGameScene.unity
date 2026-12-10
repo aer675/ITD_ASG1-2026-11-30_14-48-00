@@ -4954,6 +4954,13 @@ MonoBehaviour:
   drinksRequiredForVoucher: 3
   maxPerIngredient: 3
   scanCooldownSeconds: 2
+  imageRecipes:
+  - imageName: kopi
+    drinkId: 
+  - imageName: kopi_c
+    drinkId: 
+  - imageName: kopi_o
+    drinkId: 
   currentTarget:
     drinkId: 
     displayName: 
