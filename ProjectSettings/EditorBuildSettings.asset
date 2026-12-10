@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/dda_firebase.unity
+    guid: 7e4949b33dbd31a49988ff1d7245bf3e
+  - enabled: 1
+    path: Assets/Scenes/ARGameScene_Testing.unity
+    guid: 44daadb135c871249a39beb763101417
+  - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 4755b35b590504809a7525fd2109c2e2
   m_configObjects:

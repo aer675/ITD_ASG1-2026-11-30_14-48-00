@@ -6,7 +6,7 @@ using Firebase.Database;
 using UnityEngine;
 
 /// <summary>
-/// Simple result object so UI scripts don't need to know about Firebase types.
+/// okay so this script is a bit of a mess, handles Firebase Authentication and Realtime Database for user registration and login.
 /// </summary>
 public class AuthResultInfo
 {
@@ -25,13 +25,9 @@ public class UserProfile
 {
     public string username;
     public string email;
-    public long createdAt; // Unix time in milliseconds
+    public long createdAt; 
 }
 
-/// <summary>
-/// so this script handles all the Firebase stuff, and the UI scripts just call it and get back a simple result object
-/// had to ask help for connecting to Firebase, but now it works. 
-/// </summary>
 public class AuthManager : MonoBehaviour
 {
     public static AuthManager Instance { get; private set; }
@@ -49,7 +45,7 @@ public class AuthManager : MonoBehaviour
 
     private async void Awake()
     {
-        // Singleton: if another AuthManager already exists, destroy this one.
+        
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -65,7 +61,7 @@ public class AuthManager : MonoBehaviour
     {
         try
         {
-            // Checks Google Play services etc. and fixes them if possible.
+            
             DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
 
             if (status == DependencyStatus.Available)
@@ -134,7 +130,7 @@ public class AuthManager : MonoBehaviour
         }
         catch (Exception e)
         {
-            // account exists, but the profile write failed (e.g. network dropped) i think this gets one of the additional tasks
+            // The account exists, but the profile write failed 
             Debug.LogError("[Auth] Profile save failed: " + e);
             return AuthResultInfo.Ok("Account created! We couldn't save your profile yet, but you can still play.");
         }
@@ -143,11 +139,76 @@ public class AuthManager : MonoBehaviour
     }
 
     // ---------------------------------------------------------------
-    // FRIENDLY ERROR MESSAGES (reuse this for login later leiwin remeber)
+    // SIGN IN
+    // ---------------------------------------------------------------
+    public async Task<AuthResultInfo> SignInAsync(string email, string password)
+    {
+        if (!IsReady)
+            return AuthResultInfo.Fail("Still connecting to the server. Please try again in a moment.");
+
+        FirebaseUser user;
+        try
+        {
+            AuthResult result = await auth.SignInWithEmailAndPasswordAsync(email, password);
+            user = result.User;
+        }
+        catch (Exception e)
+        {
+            return AuthResultInfo.Fail(GetAuthErrorMessage(e));
+        }
+
+        // Fallback: if the profile failed to save at registration, create it now.
+        await EnsureProfileAsync(user);
+
+        return AuthResultInfo.Ok("Welcome back!");
+    }
+
+    public void SignOut()
+    {
+        if (auth != null) auth.SignOut();
+    }
+
+    // Creates users/<uid>/profile if it doesn't exist. Never blocks or fails the login.
+    private async Task EnsureProfileAsync(FirebaseUser user)
+    {
+        try
+        {
+            DatabaseReference profileRef = dbRoot.Child("users").Child(user.UserId).Child("profile");
+
+            Task<DataSnapshot> getTask = profileRef.GetValueAsync();
+            Task finished = await Task.WhenAny(getTask, Task.Delay(dbTimeoutMs));
+            if (finished != getTask)
+            {
+                Debug.LogWarning("[Auth] Profile check timed out.");
+                return;
+            }
+
+            DataSnapshot snapshot = await getTask;
+            if (snapshot.Exists) return; // already there
+
+            string email = string.IsNullOrEmpty(user.Email) ? "" : user.Email;
+            var profile = new UserProfile
+            {
+                username = email.Contains("@") ? email.Split('@')[0] : "player",
+                email = email,
+                createdAt = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()
+            };
+
+            Task writeTask = profileRef.SetRawJsonValueAsync(JsonUtility.ToJson(profile));
+            await Task.WhenAny(writeTask, Task.Delay(dbTimeoutMs));
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Auth] Could not verify profile: " + e.Message);
+        }
+    }
+
+    // ---------------------------------------------------------------
+    // FRIENDLY ERROR MESSAGES
     // ---------------------------------------------------------------
     public static string GetAuthErrorMessage(Exception e)
     {
-        
+        // Firebase wraps errors; GetBaseException digs out the real one.
         FirebaseException fbEx = e as FirebaseException ?? e.GetBaseException() as FirebaseException;
 
         if (fbEx == null)
@@ -177,6 +238,8 @@ public class AuthManager : MonoBehaviour
                 return "Too many attempts. Please wait a bit and try again.";
             case AuthError.OperationNotAllowed:
                 return "Email sign-up is currently disabled. Please contact the game team.";
+            case AuthError.InvalidCredential:
+                return "Incorrect email or password. Please try again.";
             case AuthError.WrongPassword:
                 return "Incorrect password. Please try again.";
             case AuthError.UserNotFound:
