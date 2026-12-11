@@ -1139,7 +1139,7 @@ MonoBehaviour:
   passwordInput: {fileID: 932312405}
   signInButton: {fileID: 619075944}
   feedbackText: {fileID: 808564558}
-  nextSceneName: ARGameScene_Testing
+  nextSceneName: ARGameScene
   errorColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   successColor: {r: 0.15, g: 0.6, b: 0.25, a: 1}
   infoColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
@@ -1438,8 +1438,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294506751
-  m_fontColor: {r: 1, g: 0.9716981, b: 0.9716981, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1613,7 +1613,7 @@ MonoBehaviour:
   goToSignInButton: {fileID: 407797857}
   registerPanel: {fileID: 579861329}
   signInPanel: {fileID: 451884774}
-  nextSceneName: ARGameScene_Testing
+  nextSceneName: ARGameScene
   errorColor: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   successColor: {r: 0.15, g: 0.6, b: 0.25, a: 1}
   infoColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
@@ -2161,8 +2161,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 18.59
-  m_fontSizeBase: 18.59
+  m_fontSize: 14.59
+  m_fontSizeBase: 14.59
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4908,13 +4908,14 @@ GameObject:
   - component: {fileID: 1469692217}
   - component: {fileID: 1469692219}
   - component: {fileID: 1469692218}
+  - component: {fileID: 1469692220}
   m_Layer: 5
   m_Name: login/guest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1469692217
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4977,6 +4978,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1469692216}
   m_CullTransparentMesh: 1
+--- !u!114 &1469692220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1469692216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bb17dcfd7bc2954c9444b52ef0e8b7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GuestUI
+  guestButton: {fileID: 1078063945}
+  nextSceneName: ARGameScene
 --- !u!1 &1550948517
 GameObject:
   m_ObjectHideFlags: 0
@@ -6934,7 +6949,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2142171478
 RectTransform:
   m_ObjectHideFlags: 0

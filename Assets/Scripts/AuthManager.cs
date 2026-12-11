@@ -45,6 +45,9 @@ public class AuthManager : MonoBehaviour
     public bool IsReady { get; private set; }
     public FirebaseUser CurrentUser => auth != null ? auth.CurrentUser : null;
 
+    /// <summary>True when a real account is signed in. False for guests.</summary>
+    public bool IsSignedIn => CurrentUser != null;
+
     private FirebaseAuth auth;
     private DatabaseReference dbRoot;
 
