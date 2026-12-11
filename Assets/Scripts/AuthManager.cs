@@ -6,7 +6,7 @@ using Firebase.Database;
 using UnityEngine;
 
 /// <summary>
-/// okay so this script is a bit of a mess, handles Firebase Authentication and Realtime Database for user registration and login.
+/// Simple result object so UI scripts don't need to know about Firebase types.
 /// </summary>
 public class AuthResultInfo
 {
@@ -25,9 +25,14 @@ public class UserProfile
 {
     public string username;
     public string email;
-    public long createdAt; 
+    public long createdAt; // Unix time in milliseconds
 }
 
+/// <summary>
+/// Put this on ONE GameObject in your first scene. It survives scene loads.
+/// Handles Firebase startup, account registration, and turning Firebase
+/// error codes into friendly messages.
+/// </summary>
 public class AuthManager : MonoBehaviour
 {
     public static AuthManager Instance { get; private set; }
@@ -45,7 +50,7 @@ public class AuthManager : MonoBehaviour
 
     private async void Awake()
     {
-        
+        // Singleton: if another AuthManager already exists, destroy this one.
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -61,7 +66,7 @@ public class AuthManager : MonoBehaviour
     {
         try
         {
-            
+            // Checks Google Play services etc. and fixes them if possible.
             DependencyStatus status = await FirebaseApp.CheckAndFixDependenciesAsync();
 
             if (status == DependencyStatus.Available)
@@ -126,11 +131,11 @@ public class AuthManager : MonoBehaviour
                 return AuthResultInfo.Ok("Account created! We couldn't reach the database yet, but you can still play.");
             }
 
-            await writeTask; // rethrows any error 
+            await writeTask; // rethrows any error (e.g. permission denied)
         }
         catch (Exception e)
         {
-            // The account exists, but the profile write failed 
+            // The account exists, but the profile write failed (e.g. network dropped).
             Debug.LogError("[Auth] Profile save failed: " + e);
             return AuthResultInfo.Ok("Account created! We couldn't save your profile yet, but you can still play.");
         }
@@ -219,6 +224,21 @@ public class AuthManager : MonoBehaviour
 
         AuthError code = (AuthError)fbEx.ErrorCode;
         Debug.LogWarning("[Auth] Error code: " + code + " | " + fbEx.Message);
+
+        // Newer Firebase projects report bad logins as a generic "internal error"
+        // (code Failure) with the real reason inside the message text. Check for it first.
+        string raw = fbEx.Message ?? "";
+        if (raw.Contains("INVALID_LOGIN_CREDENTIALS") ||
+            raw.Contains("INVALID_CREDENTIAL") ||
+            raw.Contains("INVALID_PASSWORD") ||
+            raw.Contains("EMAIL_NOT_FOUND"))
+        {
+            return "Incorrect email or password. Please try again.";
+        }
+        if (raw.Contains("TOO_MANY_ATTEMPTS"))
+        {
+            return "Too many attempts. Please wait a bit and try again.";
+        }
 
         switch (code)
         {
