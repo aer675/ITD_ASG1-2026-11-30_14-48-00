@@ -159,7 +159,7 @@ public class AuthManager : MonoBehaviour
         }
         catch (Exception e)
         {
-            return AuthResultInfo.Fail(GetAuthErrorMessage(e));
+            return AuthResultInfo.Fail(GetAuthErrorMessage(e, true));
         }
 
         // Fallback: if the profile failed to save at registration, create it now.
@@ -211,7 +211,7 @@ public class AuthManager : MonoBehaviour
     // ---------------------------------------------------------------
     // FRIENDLY ERROR MESSAGES
     // ---------------------------------------------------------------
-    public static string GetAuthErrorMessage(Exception e)
+    public static string GetAuthErrorMessage(Exception e, bool isSignIn = false)
     {
         // Firebase wraps errors; GetBaseException digs out the real one.
         FirebaseException fbEx = e as FirebaseException ?? e.GetBaseException() as FirebaseException;
@@ -238,6 +238,13 @@ public class AuthManager : MonoBehaviour
         if (raw.Contains("TOO_MANY_ATTEMPTS"))
         {
             return "Too many attempts. Please wait a bit and try again.";
+        }
+
+        // The Unity SDK often hides the real reason behind a plain "Failure" code.
+        // During sign-in (with the network working), that almost always means bad credentials.
+        if (isSignIn && code == AuthError.Failure)
+        {
+            return "Incorrect email or password. Please try again.";
         }
 
         switch (code)
