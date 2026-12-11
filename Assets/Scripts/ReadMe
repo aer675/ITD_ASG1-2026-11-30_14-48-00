@@ -1,0 +1,187 @@
+# Kopi Master — Ya Kun AR Game
+
+<!-- ITD_Asg1 README. Replace every [bracketed placeholder]. Delete the <!-- comments --> and any section that does not apply.
+     The brief requires: controls and cheats, answer key, platforms/hardware, limitations/bugs, credits for models/textures/materials, and citations for code from Gen-AI or tutorials. -->
+
+**Module:** ITD / DDA, Oct 2026 Semester 2.2, Assignment 1
+**Team:** [Your name, admin no.] (ITD, game flow and AR) · [Teammate name, admin no.] (DDA, login, Firebase and collection)
+**GitHub:** [repository link]
+**Demo video:** [link or file name]
+
+---
+
+## 1. Overview
+
+Kopi Master is a mobile Augmented Reality brewing game themed around Ya Kun Kaya Toast. The player scans one of three Ya Kun cup images to place a 3D kopi station on a real surface. Each image shows the order for a different drink. The player tops up the cup by tapping the 3D ingredients, then brews. Collecting all three drinks unlocks a completion voucher.
+
+- **What it displays:** a 3D tabletop station (cup, coffee pot, condensed milk, sugar cubes), 2D HUD panels, a collection screen and a voucher screen.
+- **Who it is for:** [e.g. Ya Kun customers and kopi fans, casual mobile players]
+- **Why:** [one or two lines on the purpose, e.g. a fun way to learn the Singaporean kopi order terms]
+
+## 2. Game flow and wireframes
+
+1. **Login / Register** (LoginScene): Firebase Authentication. The profile is saved in Firebase Realtime Database. [teammate section]
+2. **Scan** (ScannerHUD): point the camera at one of the three cup images. The station appears on the image.
+3. **Order** (RecipePanel): shows how many Kopi, Sugar and Condensed Milk the order needs. The drink name stays hidden.
+4. **Brew** (BrewingHUD): tap ingredients to add them to the cup. **Clear** (or tap the cup) empties it. **Brew** submits it.
+5. **Result** (SuccessPanel / FailedPanel): a correct mix reveals the drink name and adds it to your collection. A wrong mix clears the cup and lets you retry.
+6. **Collection** (CollectionScene): shows the drinks you have unlocked. [teammate section]
+7. **Voucher** (VoucherPanel): unlocked after collecting all 3 drinks.
+
+<!-- Insert your wireframe image here, e.g. ![Wireframes](docs/wireframes.png) -->
+![Wireframes](docs/wireframes.png)
+
+## 3. Platform and hardware required
+
+| Item | Requirement |
+|---|---|
+| Platform | Android (APK) |
+| Device | An [ARCore supported device](https://developers.google.com/ar/devices) with a rear camera. Tested on a Samsung Galaxy S25 Ultra. |
+| Android version | [Android 7.0 (API 24) or higher — confirm your Minimum API Level] |
+| Services | Google Play Services for AR (the app prompts to install it on first launch) |
+| Network | Internet connection needed for login and saving the collection |
+| Other | The three cup images, printed or shown on a second screen at full brightness |
+| Unity version | Unity 6 (6000.3.13f1), AR Foundation 6, Firebase Unity SDK [version] |
+
+## 4. How to install and run
+
+**On a phone (APK):**
+1. Copy `ITD_Asg1_[ProjectName].apk` to the phone.
+2. Allow installing from unknown sources if asked. If the phone is a Samsung, turn off Auto Blocker. If Play Protect warns you, choose More details, then Install anyway.
+3. Open **Kopi Master**, log in, and accept the camera permission.
+4. Open the image files in `[folder]` on a screen or print them.
+
+**In the Unity Editor:**
+1. Open the project in Unity 6000.3.13f1.
+2. Open `Assets/Scenes/LoginScene` and press Play. The XR Simulator provides a simulated camera and image.
+3. Use the shortcuts in section 7 to test without scanning.
+
+## 5. How to play and key controls
+
+| Action | Control |
+|---|---|
+| Place the station | Point the camera at one of the three cup images |
+| Dismiss the order | Tap **OK** / **Let's Brew!** |
+| Add an ingredient | Tap the 3D coffee pot (Kopi), sugar cubes (Sugar) or condensed milk tin (Milk). Up to 3 of each. |
+| Empty the cup | Tap **Clear**, or tap the cup |
+| Submit the drink | Tap **Brew** |
+| Retry after a wrong mix | Tap the retry button on the Failed panel |
+| View the collection | Tap **Collection** on the scan screen |
+| Move on after a success | Tap **OK** |
+
+**Tips:** keep the image flat and well lit. Scan the next image after each success. An image whose drink you already collected is ignored.
+
+## 6. Answer key
+
+Each image shows the order for one drink:
+
+| Image | Drink | Kopi | Sugar | Condensed Milk |
+|---|---|---|---|---|
+| `kopi_o` | Kopi O | 1 | 2 | 0 |
+| `kopi_c` | Kopi C | 1 | 2 | 1 |
+| `kopi` | Kopi | 1 | 2 | 2 |
+
+Collect all three to unlock the voucher.
+
+## 7. Cheats and test shortcuts (Unity Editor only)
+
+In Play mode, right-click the **BrewingManager** component (on the GameManager object) and choose:
+
+| Menu item | What it does |
+|---|---|
+| TEST: Scan image kopi_o / kopi_c / kopi | Starts the order for that image without scanning |
+| TEST: Simulate Receipt Scan | Starts a random order |
+| TEST: Add Kopi / Add Sugar / Add Condensed Milk | Adds one ingredient |
+| TEST: Check Brew | Submits the current cup |
+
+## 8. Features implemented
+
+<!-- Copy only the features you marked in the feature checklist and show in the video. -->
+- Image tracking with three image targets, each linked to its own recipe
+- Tap interaction with 3D objects (ingredients and the cup)
+- Ingredients fly into the cup, with splash, steam and a rising liquid effect (AR objects interacting)
+- Plane detection [if added]
+- Audio effects, vibration feedback and animated UI
+- Consistent Ya Kun themed UI and mobile-friendly layout
+- Firebase login and collection saving [teammate, see DDA readme]
+
+## 9. Project structure
+
+| Script | Purpose |
+|---|---|
+| `ImageTracker` | Spawns and positions the station on the tracked image and reports which image was seen |
+| `BrewingManager` | Game logic: order, cup contents, brew check, collection, voucher |
+| `RecipeManager` | The recipe list |
+| `UIManager` | Shows and hides the HUD panels and scene switching |
+| `IngredientTapHandler`, `TapInput` | Tap handling for ingredients and the cup |
+| `CupVisual`, `FlyToTarget` | Liquid, splash, steam and flying ingredient effects |
+| `AudioManager` | Sound effects, music and vibration |
+| `SceneBridge` | Shared session data between scenes |
+| `PanelPopIn`, `ButtonPressJuice`, `UIConfetti` | UI animation |
+| `AuthManager`, `SignInUI`, `RegisterUI`, `PanelNavigator` | Login and Firebase [teammate] |
+
+## 10. Known bugs and limitations
+
+<!-- List what you actually found during phone testing. Be honest, it is marked. -->
+- [e.g. The station is shared: it moves to whichever image is scanned.]
+- [e.g. Tracking is weaker in dim light or with glare on a glossy print.]
+- [e.g. The three images look similar, so scan them one at a time.]
+- [Your own bugs from the phone test.]
+
+## 11. References and credits
+
+### 3D models
+| Asset | Author / source | Link | Licence |
+|---|---|---|---|
+| [Coffee pot] | [author] | [link] | [licence] |
+| [Sugar cubes] | [author] | [link] | [licence] |
+| [Condensed milk tin] | [author] | [link] | [licence] |
+| [Cup and saucer] | [author] | [link] | [licence] |
+
+### Images and textures
+| Asset | Author / source | Notes |
+|---|---|---|
+| Cup image targets (kopi_o, kopi_c, kopi) | [created by whom, with which tool] | [e.g. AI-generated and edited. State the tool used.] |
+| [UI sprites, logos] | [source] | [Ya Kun branding is used for a student project only] |
+
+### Fonts
+| Font | Source | Licence |
+|---|---|---|
+| Fredoka | [Google Fonts](https://fonts.google.com/specimen/Fredoka) | SIL Open Font License |
+| Nunito | [Google Fonts](https://fonts.google.com/specimen/Nunito) | SIL Open Font License |
+
+### Audio
+| Clip | Author / source | Link | Licence |
+|---|---|---|---|
+| [Click, tap, pour, clear, success, fail, voucher, appear, error, music] | [Freesound / other pack] | [links] | [licence] |
+
+### Packages and SDKs
+Unity 6, AR Foundation 6, ARCore XR Plugin, XR Interaction Toolkit 3.5.1 (AR Starter Assets sample), TextMeshPro, Firebase Unity SDK (Authentication, Realtime Database), External Dependency Manager.
+
+### Code references (Gen-AI and tutorials)
+<!-- The brief requires this. List what you used and the tool, and edit to match what is true for your project. -->
+| Script | Source | What it contributes |
+|---|---|---|
+| `AudioManager`, `CupVisual`, `FlyToTarget`, `TapInput`, `PanelPopIn`, `ButtonPressJuice`, `UIConfetti`, `PerformanceSettings` | Generated with Claude (Anthropic), then tested and integrated by [name] | Audio and haptics, cup liquid and effects, tap handling, UI animation |
+| Changes to `BrewingManager`, `ImageTracker`, `IngredientTapHandler`, `UIManager`, `SceneBridge` | Claude (Anthropic) | Scan cooldown, ingredient cap, image-to-recipe mapping, effects hooks, session reset |
+| [Other scripts] | [tutorial or author, link] | [what it does] |
+
+### Original work
+<!-- State what you made yourselves. -->
+- [e.g. game design, recipe system, UI layout and colour palette, wireframes]
+
+## 12. Team contributions
+
+| Member | Responsibilities |
+|---|---|
+| [Your name] | AR image tracking, game flow, brewing logic, UI polish, effects, audio, Android build |
+| [Teammate] | Login and register, Firebase Authentication and Realtime Database, collection scene |
+
+## 13. Submission files
+
+- `ITD_Asg1_GithubLink.txt`
+- `ITD_Asg1_[ProjectName].apk`
+- `ITD_Asg1_[ProjectName]_Video.mp4`
+- `ITD_Asg1_[ProjectName]_Walkthrough.pdf`
+- `ITD_Asg1_FeatureChecklist.pdf`
+- `ITD_Asg1_PromotionalMaterials.zip` (optional)v
