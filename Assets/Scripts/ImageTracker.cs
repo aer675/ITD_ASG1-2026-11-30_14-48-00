@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
@@ -23,6 +24,10 @@ public class ImageTracker : MonoBehaviour
     public bool popInOnAppear = true;
     public float popInDuration = 0.35f;
 
+    [Header("Debug (turn OFF before submitting)")]
+    [Tooltip("Shows AR / tracking status on screen so you can debug on the phone without adb.")]
+    public bool showDebugOverlay = true;
+
     private Dictionary<string, GameObject> spawnedPrefabs = new Dictionary<string, GameObject>(StringComparer.OrdinalIgnoreCase);
     private Dictionary<GameObject, Vector3> baseScales = new Dictionary<GameObject, Vector3>();
     private GameObject firstSpawnedPrefab;
@@ -31,11 +36,20 @@ public class ImageTracker : MonoBehaviour
     private bool loggedFallbackWarning = false;
     private BrewingManager brewingManager;
 
+    // Debug counters
+    private int addedEvents, updatedEvents, removedEvents;
+    private string lastEvent = "none yet";
+    private GUIStyle debugStyle;
+
     void Awake()
     {
         if (trackedImageManager == null)
         {
             trackedImageManager = GetComponent<ARTrackedImageManager>();
+        }
+        if (trackedImageManager == null)
+        {
+            trackedImageManager = FindFirstObjectByType<ARTrackedImageManager>();
         }
 
         foreach (GameObject prefab in placeablePrefabs)
@@ -59,6 +73,41 @@ public class ImageTracker : MonoBehaviour
     void Start()
     {
         brewingManager = FindFirstObjectByType<BrewingManager>();
+        RunSetupChecks();
+    }
+
+    // Logs the most common reasons image tracking silently does nothing on a phone.
+    private void RunSetupChecks()
+    {
+        if (trackedImageManager == null)
+        {
+            Debug.LogError("[ImageTracker] No ARTrackedImageManager found. Add one to the XR Origin and assign it.");
+            return;
+        }
+
+        if (!trackedImageManager.enabled)
+        {
+            Debug.LogWarning("[ImageTracker] ARTrackedImageManager was disabled. Enabling it.");
+            trackedImageManager.enabled = true;
+        }
+
+        if (trackedImageManager.referenceLibrary == null)
+        {
+            Debug.LogError("[ImageTracker] Reference Image Library is NOT assigned on the ARTrackedImageManager (Serialized Library is empty).");
+        }
+        else if (trackedImageManager.referenceLibrary.count == 0)
+        {
+            Debug.LogError("[ImageTracker] Reference Image Library is assigned but contains 0 images.");
+        }
+        else
+        {
+            Debug.Log($"[ImageTracker] Reference library OK: {trackedImageManager.referenceLibrary.count} image(s).");
+        }
+
+        if (placeablePrefabs == null || placeablePrefabs.Length == 0)
+        {
+            Debug.LogError("[ImageTracker] placeablePrefabs is empty, nothing can be spawned.");
+        }
     }
 
     void OnEnable()
@@ -81,17 +130,21 @@ public class ImageTracker : MonoBehaviour
     {
         foreach (ARTrackedImage trackedImage in eventArgs.added)
         {
+            addedEvents++;
+            lastEvent = $"added '{trackedImage.referenceImage.name}' ({trackedImage.trackingState})";
             Debug.Log($"[ImageTracker] Detected image: '{trackedImage.referenceImage.name}' (GUID: {trackedImage.referenceImage.guid})");
             UpdateTrackedObject(trackedImage);
         }
 
         foreach (ARTrackedImage trackedImage in eventArgs.updated)
         {
+            updatedEvents++;
             UpdateTrackedObject(trackedImage);
         }
 
         foreach (var removedPair in eventArgs.removed)
         {
+            removedEvents++;
             ARTrackedImage trackedImage = removedPair.Value;
             if (trackedImage == null) continue;
 
@@ -213,5 +266,49 @@ public class ImageTracker : MonoBehaviour
         }
 
         return null;
+    }
+
+    // On-screen status so you can see what the phone is doing without logcat.
+    void OnGUI()
+    {
+        if (!showDebugOverlay) return;
+
+        if (debugStyle == null)
+        {
+            debugStyle = new GUIStyle(GUI.skin.box)
+            {
+                alignment = TextAnchor.UpperLeft,
+                wordWrap = true,
+                normal = { textColor = Color.white }
+            };
+        }
+        debugStyle.fontSize = Mathf.Max(18, Screen.height / 55);
+
+        var sb = new StringBuilder();
+        sb.AppendLine($"AR session: {ARSession.state}");
+
+        if (trackedImageManager == null)
+        {
+            sb.AppendLine("NO ARTrackedImageManager!");
+        }
+        else
+        {
+            var lib = trackedImageManager.referenceLibrary;
+            sb.AppendLine($"Manager enabled: {trackedImageManager.enabled}");
+            sb.AppendLine($"Library images: {(lib == null ? "NULL (not assigned)" : lib.count.ToString())}");
+            sb.AppendLine($"Subsystem running: {(trackedImageManager.subsystem != null && trackedImageManager.subsystem.running)}");
+            sb.AppendLine($"Tracked now: {trackedImageManager.trackables.count}");
+            foreach (ARTrackedImage img in trackedImageManager.trackables)
+            {
+                sb.AppendLine($" - {img.referenceImage.name}: {img.trackingState}");
+            }
+        }
+
+        sb.AppendLine($"Events added/updated/removed: {addedEvents}/{updatedEvents}/{removedEvents}");
+        sb.AppendLine($"Last: {lastEvent}");
+        sb.AppendLine($"Active station: {(activeStation != null ? activeStation.name : "none")}");
+
+        float w = Screen.width * 0.6f;
+        GUI.Box(new Rect(10, 10, w, Screen.height * 0.3f), sb.ToString(), debugStyle);
     }
 }
