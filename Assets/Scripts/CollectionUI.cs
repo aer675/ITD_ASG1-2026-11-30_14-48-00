@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -15,7 +16,12 @@ public class CollectionUI : MonoBehaviour
     [SerializeField] private TMP_Text messageText;   // loading / error / guest message
 
     [Header("Buttons")]
+    [Tooltip("Optional. Just closes this panel.")]
     [SerializeField] private Button backButton;
+    [Tooltip("Optional. Loads the start/menu scene.")]
+    [SerializeField] private Button backToStartButton;
+    [Tooltip("Must be in File > Build Profiles > Scene List")]
+    [SerializeField] private string startSceneName = "dda_firebase";
 
     [Header("Slots (one per drink)")]
     [SerializeField] private Image[] slotImages;
@@ -28,7 +34,17 @@ public class CollectionUI : MonoBehaviour
     private void Awake()
     {
         if (backButton != null)
-            backButton.onClick.AddListener(() => gameObject.SetActive(false));
+            backButton.onClick.AddListener(ClosePanel);
+
+        if (backToStartButton != null)
+            backToStartButton.onClick.AddListener(() => SceneManager.LoadScene(startSceneName));
+    }
+
+    // Public so a Button's OnClick list can call it too.
+    public void ClosePanel()
+    {
+        Debug.Log("[CollectionUI] Back pressed, closing '" + gameObject.name + "'.");
+        gameObject.SetActive(false);
     }
 
     private async void OnEnable()
@@ -79,6 +95,10 @@ public class CollectionUI : MonoBehaviour
         }
 
         if (counterText != null) counterText.text = count + "/" + recipes.Count;
+
+        // Clear end of the experience: every drink collected.
+        if (!isGuest && recipes.Count > 0 && count == recipes.Count)
+            SetMessage("You've collected every drink! Well done!");
     }
 
     private void SetMessage(string message)

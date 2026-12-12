@@ -3410,6 +3410,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 157.3
       objectReference: {fileID: 0}
+    - target: {fileID: 1822322430724753979, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: m_Name
+      value: backbutton
+      objectReference: {fileID: 0}
     - target: {fileID: 2639556775346763496, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.7574762
@@ -3457,6 +3461,22 @@ PrefabInstance:
     - target: {fileID: 2838803143735684912, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3649389360326796596, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3649389360326796596, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3649389360326796596, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 11500000, guid: 97253797e3b304545a61c2732ea53345, type: 3}
+    - target: {fileID: 3649389360326796596, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4537853597020020534, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
       propertyPath: m_LocalScale.x
@@ -3577,6 +3597,10 @@ PrefabInstance:
     - target: {fileID: 5620656288619892512, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6786970978491974168, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
+      propertyPath: messageText
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7620316242322588875, guid: 6a456edf4f2320e43922b16daed6c7f8, type: 3}
       propertyPath: m_LocalScale.x
