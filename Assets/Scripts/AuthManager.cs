@@ -48,6 +48,10 @@ public class AuthManager : MonoBehaviour
     /// <summary>True when a real account is signed in. False for guests.</summary>
     public bool IsSignedIn => CurrentUser != null;
 
+    /// <summary>Used by DatabaseManager so there is only one database connection.</summary>
+    public DatabaseReference DbRoot => dbRoot;
+    public int DbTimeoutMs => dbTimeoutMs;
+
     private FirebaseAuth auth;
     private DatabaseReference dbRoot;
 
