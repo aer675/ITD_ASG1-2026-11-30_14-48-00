@@ -1,0 +1,65 @@
+{
+  "recipes": {
+    "kopi": {
+      "name": "Kopi",
+      "kopi": 1,
+      "milk": 2,
+      "sugar": 2,
+      "imageTarget": "kopi"
+    },
+    "kopi_c": {
+      "name": "Kopi C",
+      "kopi": 1,
+      "milk": 1,
+      "sugar": 2,
+      "imageTarget": "kopi_c"
+    },
+    "kopi_o": {
+      "name": "Kopi O",
+      "kopi": 1,
+      "milk": 0,
+      "sugar": 2,
+      "imageTarget": "kopi_o"
+    }
+  },
+  "vouchers": {
+    "voucher_free_kopi": {
+      "title": "Free Kopi",
+      "description": "Redeem a free cup of kopi at any Ya Kun outlet.",
+      "stock": 100,
+      "claimed": 1
+    }
+  },
+  "users": {
+    "sampleUser001": {
+      "profile": {
+        "email": "goodgrades@yahoo.com",
+        "createdAt": 1796000000000
+      },
+      "collection": {
+        "kopi": {
+          "collectedAt": 1796100000000
+        },
+        "kopi_c": {
+          "collectedAt": 1796200000000
+        }
+      },
+      "vouchers": {
+        "voucher_free_kopi": {
+          "claimedAt": 1796200500000
+        }
+      }
+    },
+    "sampleUser002": {
+      "profile": {
+        "email": "meow@gmail.com",
+        "createdAt": 1796050000000
+      },
+      "collection": {
+        "kopi_o": {
+          "collectedAt": 1796150000000
+        }
+      }
+    }
+  }
+}
