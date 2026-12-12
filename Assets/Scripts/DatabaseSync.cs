@@ -3,7 +3,6 @@ using UnityEngine;
 
 /// <summary>
 /// Connects the brewing game to Firebase without editing BrewingManager.
-/// Put this on the same GameObject as BrewingManager (GameManager).
 ///  - When a drink is brewed correctly, it is saved to users/{uid}/collection.
 ///  - When the scene starts, the player's saved drinks are loaded back into the game.
 /// Guests, or testing this scene directly (no AuthManager), are skipped quietly.

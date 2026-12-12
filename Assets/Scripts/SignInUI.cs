@@ -7,7 +7,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Sign In panel: email + password. Validates input, calls AuthManager,
 /// shows feedback, then loads the next scene.
-/// The "No Account? Register here!" link is wired with the PanelNavigator thingy 
+/// The "No Account? Register here!" link is wired with PanelNavigator.ShowRegister()
 /// in the button's OnClick, so it isn't handled here.
 /// </summary>
 public class SignInUI : MonoBehaviour
@@ -22,7 +22,7 @@ public class SignInUI : MonoBehaviour
 
     [Header("Flow")]
     [Tooltip("Must be added to File > Build Profiles > Scene List. Leave empty to stay on this screen.")]
-    [SerializeField] private string nextSceneName = "ARGameScene_Testing";
+    [SerializeField] private string nextSceneName = "ARGameScene";
 
     [Header("Colors")]
     [SerializeField] private Color errorColor = new Color(0.85f, 0.2f, 0.2f);

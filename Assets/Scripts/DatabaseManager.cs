@@ -10,7 +10,7 @@ using UnityEngine;
 [Serializable]
 public class RecipeData
 {
-    public string id;          // filled in from the database key, e.g. "kopi_c"
+    public string id;          // filled in from the database key, "kopi_c"
     public string name;
     public int kopi;
     public int milk;
@@ -34,10 +34,6 @@ public class DbResultInfo
 }
 
 /// <summary>
-/// Everything the game needs from the database, as simple calls.
-/// Nothing to put in a scene: just call DatabaseManager.SomeMethod() from any script.
-/// Requires AuthManager to exist (it lives in the first scene).
-///
 /// Database layout used:
 ///   recipes/{id}                      -> name, kopi, milk, sugar, imageTarget
 ///   vouchers/{id}                     -> title, description, stock, claimed
@@ -54,7 +50,6 @@ public static class DatabaseManager
     private static DatabaseReference Root => AuthManager.Instance.DbRoot;
     private static string Uid => AuthManager.Instance.CurrentUser.UserId;
 
-    // Waits for a database task, but gives up after the timeout so the game never freezes.
     private static async Task<bool> FinishesInTime(Task task)
     {
         Task finished = await Task.WhenAny(task, Task.Delay(AuthManager.Instance.DbTimeoutMs));
@@ -180,7 +175,6 @@ public static class DatabaseManager
             if (ToLong(voucher.Child("claimed").Value) >= ToLong(voucher.Child("stock").Value))
                 return DbResultInfo.Fail("Sorry, this voucher is fully claimed.");
 
-            // 3) Add one to the claimed counter (a transaction, so two players can't clash).
             Task<DataSnapshot> counter = voucherRef.Child("claimed").RunTransaction(data =>
             {
                 data.Value = ToLong(data.Value) + 1;

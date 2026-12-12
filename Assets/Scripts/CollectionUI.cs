@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Collection screen. Put this on the Collection panel. Every time the panel is
+/// Every time the panel is
 /// shown it loads the recipes and the player's collected drinks from the database.
 /// </summary>
 public class CollectionUI : MonoBehaviour
@@ -40,8 +40,8 @@ public class CollectionUI : MonoBehaviour
             backToStartButton.onClick.AddListener(() => SceneManager.LoadScene(startSceneName));
     }
 
-    // Public so a Button's OnClick list can call it too.
-    // Right-click this component's header in Play mode and choose the TEST entry to run it by hand.
+    // i put public so i can call it from the back button in the inspector, but you can also call it from other scripts if you want to close this panel.
+    // Right-click this component's header in Play mode and choose the TEST entry to run it by hand. great hack for troubleshootinh
     [ContextMenu("TEST - Close panel")]
     public void ClosePanel()
     {

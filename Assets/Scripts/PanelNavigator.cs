@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// hi so mr geepeetee helped me
-/// this is a panel navigator that allows you to switch between different panels in the UI.
-/// </summary>
 public class PanelNavigator : MonoBehaviour
 {
     [SerializeField] private GameObject homePanel;
