@@ -41,6 +41,8 @@ public class CollectionUI : MonoBehaviour
     }
 
     // Public so a Button's OnClick list can call it too.
+    // Right-click this component's header in Play mode and choose the TEST entry to run it by hand.
+    [ContextMenu("TEST - Close panel")]
     public void ClosePanel()
     {
         Debug.Log("[CollectionUI] Back pressed, closing '" + gameObject.name + "'.");
