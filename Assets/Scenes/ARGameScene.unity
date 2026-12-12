@@ -5343,6 +5343,7 @@ MonoBehaviour:
   lockUpright: 1
   popInOnAppear: 1
   popInDuration: 0.35
+  showDebugOverlay: 0
 --- !u!114 &998664184
 MonoBehaviour:
   m_ObjectHideFlags: 0
